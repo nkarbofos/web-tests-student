@@ -1,17 +1,7 @@
-import { test, expect } from '../../fixtures/advertisements.fixture.js';
-import { generateTitle } from '../../helpers/testData.js';
-import { MainPage } from '../../pages/mainPage.js';
+import { expect, test } from '../../fixtures/advertisements.fixture.js';
+import { advertisementFields, generateTitle } from '../../helpers/testData.js';
 import { FavoritesPage } from '../../pages/favoritesPage.js';
-
-function advertisementFields(title, overrides = {}) {
-  return {
-    title,
-    description: `Описание объявления ${title}`,
-    price: 500,
-    quantity: 1,
-    ...overrides,
-  };
-}
+import { MainPage } from '../../pages/mainPage.js';
 
 test('F1 Пустое избранное показывает заголовок и сообщение об отсутствии карточек', async ({ page }) => {
   const favoritesPage = new FavoritesPage(page);
