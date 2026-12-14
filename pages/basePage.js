@@ -4,6 +4,6 @@ export class BasePage {
   }
 
   async open(path = '/') {
-    await this.page.goto(path, { waitUntil: 'domcontentloaded' });
+    await this.page.goto(path, { waitUntil: 'load' });
   }
 }
